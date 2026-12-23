@@ -1,0 +1,11 @@
+src/**
+test/**
+node_modules/**
+.git/**
+.vscode/**
+.gitignore
+tsconfig.json
+tsconfig.webview.json
+esbuild.mjs
+*.vsix
+**/*.map

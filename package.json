@@ -1,0 +1,126 @@
+{
+  "name": "viewport",
+  "displayName": "Viewport",
+  "description": "Preview localhost dev servers and static HTML files inside realistic mobile and tablet device frames in VS Code and Antigravity.",
+  "version": "0.2.0",
+  "publisher": "foenixx-dev",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "mobile",
+    "preview",
+    "responsive",
+    "iphone",
+    "android",
+    "ipad",
+    "device frame",
+    "live reload",
+    "antigravity"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "viewport.open",
+        "title": "Viewport: Open Preview",
+        "icon": "$(device-mobile)"
+      },
+      {
+        "command": "viewport.openCurrentFile",
+        "title": "Viewport: Preview Current HTML File",
+        "icon": "$(device-mobile)"
+      },
+      {
+        "command": "viewport.openUrl",
+        "title": "Viewport: Open URL in Preview",
+        "icon": "$(globe)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "viewport.openCurrentFile",
+          "when": "resourceExtname == .html || resourceExtname == .htm",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Viewport",
+      "properties": {
+        "viewport.defaultUrl": {
+          "type": "string",
+          "default": "http://localhost:3000",
+          "description": "Default URL opened when launching Viewport."
+        },
+        "viewport.defaultDevice": {
+          "type": "string",
+          "default": "iphone-16-pro",
+          "enum": [
+            "iphone-17-pro",
+            "iphone-17-pro-max",
+            "iphone-air",
+            "iphone-16-pro",
+            "iphone-16-pro-max",
+            "iphone-16",
+            "iphone-16e",
+            "iphone-se",
+            "galaxy-s25-ultra",
+            "galaxy-s25",
+            "galaxy-s24",
+            "pixel-10-pro",
+            "pixel-9-pro-xl",
+            "pixel-9",
+            "oneplus-13",
+            "xiaomi-15-pro",
+            "galaxy-z-flip-6",
+            "galaxy-z-flip-6-cover",
+            "galaxy-z-fold-6-inner",
+            "galaxy-z-fold-6-cover",
+            "pixel-9-pro-fold-inner",
+            "razr-50-ultra",
+            "razr-50-ultra-cover",
+            "ipad-mini",
+            "ipad-air-11",
+            "ipad-pro-11",
+            "ipad-pro-13",
+            "galaxy-tab-s10-ultra",
+            "pixel-tablet",
+            "apple-watch-ultra-2",
+            "apple-watch-10-46",
+            "apple-watch-10-42",
+            "pixel-watch-3-45",
+            "galaxy-watch-7-44",
+            "custom"
+          ],
+          "description": "Default device preset selected in Viewport."
+        },
+        "viewport.liveReload": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically reload static HTML previews served by the built-in server when workspace files are saved."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "build:prod": "node esbuild.mjs --minify",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.webview.json --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "package": "npm run build:prod && npx --yes @vscode/vsce package --no-dependencies --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.2"
+  }
+}

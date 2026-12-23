@@ -1,0 +1,530 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--vscode-editor-background);
+  color: var(--vscode-foreground);
+  font-family: var(--vscode-font-family, system-ui, -apple-system, sans-serif);
+  font-size: 12px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background-color: var(--vscode-sideBar-background, var(--vscode-editor-background));
+  border-bottom: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.25));
+  flex-shrink: 0;
+}
+
+.url-form {
+  display: flex;
+  flex: 1 1 220px;
+  min-width: 180px;
+  gap: 4px;
+}
+
+.url-input,
+.select,
+.dim-input {
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 4px;
+  border: 1px solid var(--vscode-input-border, rgba(128, 128, 128, 0.35));
+  background-color: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  font-size: 12px;
+  outline: none;
+}
+
+.url-input {
+  width: 100%;
+}
+
+.url-input:focus,
+.select:focus,
+.dim-input:focus {
+  border-color: var(--vscode-focusBorder);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.select {
+  cursor: pointer;
+}
+
+.select-cat {
+  font-weight: 600;
+  min-width: 112px;
+}
+
+.select-sm {
+  min-width: 68px;
+}
+
+.custom-dims {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dim-input {
+  width: 62px;
+  padding: 0 6px;
+  text-align: center;
+}
+
+.dim-sep {
+  opacity: 0.7;
+}
+
+.btn {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 4px;
+  border: 1px solid var(--vscode-button-border, transparent);
+  background-color: var(--vscode-button-secondaryBackground, rgba(128, 128, 128, 0.2));
+  color: var(--vscode-button-secondaryForeground, var(--vscode-foreground));
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background-color: var(--vscode-button-secondaryHoverBackground, rgba(128, 128, 128, 0.32));
+}
+
+.btn-icon {
+  background-color: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+}
+
+.btn-icon:hover {
+  background-color: var(--vscode-button-hoverBackground);
+}
+
+/* Stage */
+.stage {
+  flex: 1 1 auto;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-image: radial-gradient(
+    rgba(128, 128, 128, 0.14) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+.device-scale-wrapper {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-shrink: 0;
+}
+
+/* Base Device Frame */
+.device-frame {
+  position: relative;
+  transform-origin: top left;
+  background: #141417;
+  box-shadow:
+    0 0 0 2px #3c3c44,
+    0 0 0 4px #1f1f24,
+    0 24px 60px rgba(0, 0, 0, 0.45);
+  transition: border-radius 180ms ease;
+  user-select: none;
+}
+
+.device-screen {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.preview-iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #ffffff;
+}
+
+.device-notch,
+.device-crown,
+.device-crease,
+.device-home-bar,
+.device-home-button {
+  position: absolute;
+  pointer-events: none;
+  display: none;
+}
+
+/* iPhone 16 Pro (Dynamic Island) */
+.device-frame[data-style='dynamic-island'] {
+  padding: 14px;
+  border-radius: 52px;
+  background: linear-gradient(145deg, #2b2b31, #151518);
+  box-shadow:
+    0 0 0 2px #5a5a64,
+    0 0 0 4px #1d1d22,
+    0 28px 65px rgba(0, 0, 0, 0.5);
+}
+
+.device-frame[data-style='dynamic-island'] .device-screen {
+  border-radius: 40px;
+}
+
+.device-frame[data-style='dynamic-island'] .device-notch {
+  display: block;
+  z-index: 2;
+  background: #09090b;
+  border-radius: 999px;
+}
+
+.device-frame[data-style='dynamic-island'][data-orientation='portrait'] .device-notch {
+  width: 108px;
+  height: 28px;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.device-frame[data-style='dynamic-island'][data-orientation='landscape'] .device-notch {
+  width: 28px;
+  height: 108px;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.device-frame[data-style='dynamic-island'] .device-home-bar {
+  display: block;
+  z-index: 2;
+  background: rgba(15, 15, 20, 0.45);
+  border-radius: 999px;
+}
+
+.device-frame[data-style='dynamic-island'][data-orientation='portrait'] .device-home-bar {
+  width: 120px;
+  height: 4px;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.device-frame[data-style='dynamic-island'][data-orientation='landscape'] .device-home-bar {
+  width: 4px;
+  height: 120px;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* iPhone SE (Classic Home Button) */
+.device-frame[data-style='classic-home'] {
+  border-radius: 40px;
+  background: #1a1a1d;
+}
+
+.device-frame[data-style='classic-home'][data-orientation='portrait'] {
+  padding: 58px 16px 64px;
+}
+
+.device-frame[data-style='classic-home'][data-orientation='landscape'] {
+  padding: 16px 64px 16px 58px;
+}
+
+.device-frame[data-style='classic-home'] .device-screen {
+  border-radius: 4px;
+  border: 1px solid #09090b;
+}
+
+.device-frame[data-style='classic-home'] .device-notch {
+  display: block;
+  background: #2e2e35;
+  border-radius: 999px;
+}
+
+.device-frame[data-style='classic-home'][data-orientation='portrait'] .device-notch {
+  width: 56px;
+  height: 6px;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.device-frame[data-style='classic-home'][data-orientation='landscape'] .device-notch {
+  width: 6px;
+  height: 56px;
+  left: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.device-frame[data-style='classic-home'] .device-home-button {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #45454f;
+  background: #111114;
+}
+
+.device-frame[data-style='classic-home'][data-orientation='portrait'] .device-home-button {
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.device-frame[data-style='classic-home'][data-orientation='landscape'] .device-home-button {
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Pixel 9 (Punch-hole) */
+.device-frame[data-style='punch-hole'] {
+  padding: 12px;
+  border-radius: 38px;
+  background: #1d1e22;
+}
+
+.device-frame[data-style='punch-hole'] .device-screen {
+  border-radius: 28px;
+}
+
+.device-frame[data-style='punch-hole'] .device-notch {
+  display: block;
+  z-index: 2;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #09090b;
+  box-shadow: inset 0 0 0 2px #1f2937;
+}
+
+.device-frame[data-style='punch-hole'][data-orientation='portrait'] .device-notch {
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.device-frame[data-style='punch-hole'][data-orientation='landscape'] .device-notch {
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Samsung Galaxy S24 (Slim punch-hole) */
+.device-frame[data-style='punch-hole-sm'] {
+  padding: 10px;
+  border-radius: 26px;
+  background: #191a1e;
+}
+
+.device-frame[data-style='punch-hole-sm'] .device-screen {
+  border-radius: 18px;
+}
+
+.device-frame[data-style='punch-hole-sm'] .device-notch {
+  display: block;
+  z-index: 2;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #09090b;
+}
+
+.device-frame[data-style='punch-hole-sm'][data-orientation='portrait'] .device-notch {
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.device-frame[data-style='punch-hole-sm'][data-orientation='landscape'] .device-notch {
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Fold Inner (subtle center crease) */
+.device-frame[data-style='fold-inner'] {
+  padding: 14px;
+  border-radius: 26px;
+  background: linear-gradient(145deg, #26262d, #15151a);
+  box-shadow:
+    0 0 0 2px #4a4a55,
+    0 0 0 4px #1d1d22,
+    0 24px 60px rgba(0, 0, 0, 0.48);
+}
+
+.device-frame[data-style='fold-inner'] .device-screen {
+  border-radius: 16px;
+}
+
+.device-frame[data-style='fold-inner'] .device-crease {
+  display: block;
+  z-index: 2;
+  opacity: 0.22;
+}
+
+.device-frame[data-style='fold-inner'][data-orientation='portrait'] .device-crease {
+  top: 14px;
+  bottom: 14px;
+  left: 50%;
+  width: 6px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(0, 0, 0, 0.55),
+    rgba(255, 255, 255, 0.18),
+    transparent
+  );
+}
+
+.device-frame[data-style='fold-inner'][data-orientation='landscape'] .device-crease {
+  left: 14px;
+  right: 14px;
+  top: 50%;
+  height: 6px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0, 0, 0, 0.55),
+    rgba(255, 255, 255, 0.18),
+    transparent
+  );
+}
+
+/* Flip Cover Screen */
+.device-frame[data-style='flip-outer'] {
+  padding: 14px;
+  border-radius: 36px;
+  background: linear-gradient(145deg, #2c2c34, #141418);
+  box-shadow:
+    0 0 0 2px #52525e,
+    0 0 0 4px #1c1c21,
+    0 22px 50px rgba(0, 0, 0, 0.48);
+}
+
+.device-frame[data-style='flip-outer'] .device-screen {
+  border-radius: 26px;
+}
+
+/* iPad Mini, iPad Air, iPad Pro & Android Tablets */
+.device-frame[data-style='tablet'] {
+  padding: 22px;
+  border-radius: 28px;
+  background: #1e1e23;
+}
+
+.device-frame[data-style='tablet'] .device-screen {
+  border-radius: 10px;
+}
+
+/* Apple Watch (Rectangular squircle + Digital Crown) */
+.device-frame[data-style='watch-rect'] {
+  padding: 18px;
+  border-radius: 56px;
+  background: linear-gradient(145deg, #32323a, #17171b);
+  box-shadow:
+    0 0 0 2px #5a5a66,
+    0 0 0 5px #1e1e24,
+    0 24px 55px rgba(0, 0, 0, 0.55);
+}
+
+.device-frame[data-style='watch-rect'] .device-screen {
+  border-radius: 42px;
+}
+
+.device-frame[data-style='watch-rect'] .device-crown {
+  display: block;
+  right: -12px;
+  top: 66px;
+  width: 9px;
+  height: 36px;
+  border-radius: 4px;
+  background: linear-gradient(to bottom, #6b6b76, #2d2d34, #5a5a64);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Pixel Watch / Galaxy Watch (Circular + Crown) */
+.device-frame[data-style='watch-round'] {
+  padding: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #34343d, #16161b);
+  box-shadow:
+    0 0 0 2px #5a5a66,
+    0 0 0 5px #1e1e24,
+    0 24px 55px rgba(0, 0, 0, 0.55);
+}
+
+.device-frame[data-style='watch-round'] .device-screen {
+  border-radius: 50%;
+}
+
+.device-frame[data-style='watch-round'] .device-crown {
+  display: block;
+  right: -11px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 9px;
+  height: 30px;
+  border-radius: 4px;
+  background: linear-gradient(to bottom, #6b6b76, #2d2d34, #5a5a64);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Custom */
+.device-frame[data-style='custom'] {
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--vscode-panel-border, #3f3f46);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.device-frame[data-style='custom'] .device-screen {
+  border-radius: 6px;
+}
+
+/* Footer status bar */
+.statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 12px;
+  font-size: 11px;
+  opacity: 0.85;
+  background-color: var(--vscode-sideBar-background, var(--vscode-editor-background));
+  border-top: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.25));
+  flex-shrink: 0;
+}
