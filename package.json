@@ -1,5 +1,5 @@
 {
-  "name": "viewport",
+  "name": "viewport-mobile-preview",
   "displayName": "Viewport",
   "description": "Preview localhost dev servers and static HTML files inside realistic mobile and tablet device frames in VS Code and Antigravity.",
   "version": "1.0.0",
