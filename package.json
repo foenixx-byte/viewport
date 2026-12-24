@@ -3,7 +3,8 @@
   "displayName": "Viewport",
   "description": "Preview localhost dev servers and static HTML files inside realistic mobile and tablet device frames in VS Code and Antigravity.",
   "version": "0.2.0",
-  "publisher": "foenixx-dev",
+  "publisher": "foenixx-labs",
+  "icon": "media/icon.png",
   "license": "MIT",
   "engines": {
     "vscode": "^1.85.0"
@@ -122,5 +123,10 @@
     "@types/vscode": "^1.85.0",
     "esbuild": "^0.24.0",
     "typescript": "^5.7.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/foenixx-byte/viewport.git"
   }
+
 }
