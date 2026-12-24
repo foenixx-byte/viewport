@@ -1,4 +1,4 @@
-name: Publish to VS Code Marketplace
+name: Publish Viewport Extension
 
 on:
   push:
@@ -46,3 +46,8 @@ jobs:
 
       - name: Publish to VS Code Marketplace
         run: npx --yes @vscode/vsce publish --packagePath viewport.vsix --oidc
+
+      - name: Publish to Open VSX Registry (Antigravity)
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: npx --yes ovsx publish viewport.vsix
