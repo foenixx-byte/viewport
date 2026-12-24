@@ -2,7 +2,7 @@
   "name": "viewport",
   "displayName": "Viewport",
   "description": "Preview localhost dev servers and static HTML files inside realistic mobile and tablet device frames in VS Code and Antigravity.",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "publisher": "foenixx-labs",
   "icon": "media/icon.png",
   "license": "MIT",
